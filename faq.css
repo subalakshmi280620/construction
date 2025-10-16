@@ -1,0 +1,25 @@
+.navbar{
+    background-color: #2A4D69 !important;
+    position:sticky !important;
+    top:0 !important;
+    left:0 !important;
+    z-index:1000 !important;
+}
+.footer{
+    background-color: #082339;
+}
+.pay img{
+    height:40px;
+    width:100%;
+    border:none;
+}
+.personal{
+    background-color: #2A4D69 !important;
+}
+button{
+    width:20rem;
+}
+.option{
+    background-color: #2A4D69 !important;
+    color:white;
+}

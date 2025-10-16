@@ -1,0 +1,93 @@
+.navbar{
+    background-color: #2A4D69 !important;
+   position:sticky !important;
+    top:0 !important;
+    left:0 !important;
+    z-index:1000 !important; 
+}
+.nav-item a{
+    color:white;
+}
+.nav-item a:hover{
+    color:#BFDCF3;
+}
+.btn{
+    background-color: #2A4D69 !important;
+    color:white !important;
+}
+.dropdown{
+    display: inline-block;
+    position: relative;
+}
+.dropdown-content{
+    display: none;
+    position: absolute;
+    left:0;
+    background-color: #BFDCF3;
+    width:13rem;
+    z-index:1;
+    border-radius:8px;
+    border: 1px solid grey;
+}
+.dropdown-content a{
+    color:black;
+    display:block;
+    text-decoration: none;
+   
+}
+.dropdown:hover .dropdown-content{
+    display: block;
+}
+.dropdown-content a:hover{
+    background-color:white;
+}
+.dropbtn{
+    cursor:pointer;
+    border: none;
+    background-color: transparent;
+}
+.navbar1{
+    background-color: #BFDCF3;
+}
+.btn1{
+    width:30%;
+    border:1px solid white;
+    background-color:rgb(31, 116, 31);
+}
+.project{
+    background-color:rgb(46, 167, 46);
+    border:none;
+}
+.build{
+    color:rgb(10, 205, 205) !important;
+}
+.sale{
+    border:3px solid white;
+}
+.mat{
+    background-color: #2A4D69 !important;
+    width:30% !important;
+}
+.mat img{
+    height:200px !important;
+    width:100% !important;
+}
+.num{
+    color:#2A4D69;
+}
+.search{
+    background-color: #2A4D69;
+    border:none;
+}
+.Review{
+    background-color: #BFDCF3;
+   
+}
+.footer{
+    background-color: #082339;
+}
+.pay img{
+    height:40px;
+    width:100%;
+    border:none;
+}

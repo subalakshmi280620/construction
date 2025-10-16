@@ -1,0 +1,367 @@
+Return-Path: <Selvapavithramurugesan@vetriitsystems.com>
+Delivered-To: subalakshmipython180@vtslearners.com
+Received: from PNZPR01CU001.outbound.protection.outlook.com (mail-centralindiaazlp170110003.outbound.protection.outlook.com [IPv6:2a01:111:f403:c408::3])
+	by fr-int-smtpin19.hostinger.io (mx.hostinger.com) with ESMTPS id 4cgGNR20VXzyPx;
+	Mon,  6 Oct 2025 10:53:59 +0000 (UTC)
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=vtslearners.com;
+	s=hostingermail-a; t=1759748043;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type;
+	bh=IpxxYatxhI+Fe+Gt0TYUgkR3HfVc2omx/Nx1E3S0Rsw=;
+	b=GU+7TGRQX7Im5W+TGofbF6DLCOjz2B+keZwWtXv7Pn93Q6I1gzTyhugMoASp2EELZCCtlV
+	srHgrVqsv9iAZ7Ruor+P38tuKVsmb6r/LcWxLoeAW48E4iqUU7cQ7K4vryCCN/x5FKSvnJ
+	x5gfXedj3wcoXOFU3UTYNsMgO8P3E5tLlp6MfP/5Jwtc4CKdAEtV8Xb0m2ebCUT9vJUwKX
+	yGjALhDsXLjdc4dqPpL6EPnHSd8fZQnSugfUp4q1vNvLzWshmNILEUed6Gv32GjmfnB5mx
+	wBklpiYf3nW7vO+QRwhlPEbHf2SMpyUPqZUmL/bwLO20jTY/iUJ0JtuxNVXIIQ==
+ARC-Seal: i=2; s=hostingermail-a; d=vtslearners.com; t=1759748043;
+	a=rsa-sha256; cv=pass;
+	b=L92zZjjqwBkxENzhNq9WxPFSNnKVyzKUT2VAyX3ArqcSIO0uY9NYkuIGM6/lhSPCF0d62S
+	oQcL25DTJnL7YUL3pnGkC2us5/Dzimxuns8uRyUf+A3smysJEA/yeoZo3Kf0fsbCgicvJf
+	fc4JCrAhrDAIotXhCIvwO7+d2qiotvIr3oHa3qfV6RuMa/tBaR6N9fTIUzjl77uRLVXBaD
+	szwN9xENU/zvr68Z6xvXLPdmJPDOMw0NZWLrxOL4xoGoEsJ0lR/UOdMa8XG8CBvfasFlH1
+	vDhiz7d1UViZlaTKiLMBhAkfXHYWyu8ZULWxxDxTdrP8xpVvOmNhZMd8rm1puw==
+ARC-Authentication-Results: i=2;
+	fr-int-smtpin19.hostinger.io;
+	dkim=none;
+	spf=pass (fr-int-smtpin19.hostinger.io: domain of Selvapavithramurugesan@vetriitsystems.com designates 2a01:111:f403:c408::3 as permitted sender) smtp.mailfrom=Selvapavithramurugesan@vetriitsystems.com;
+	dmarc=none;
+	arc=pass ("microsoft.com:s=arcselector10001:i=1")
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=CGCzoiTsVhcATXSpz4YgUw7MObTNPlI8InogF8Q2lEVeCn8b4jNd/f9r9jkOy8dCI9pUHSnPHFeqy5qklIwCHzQSOSua0/mLuqtQf9Su62DXhc+4YDVtPRzHwOSuFnYz+kCNMS4WXNzPTHX4Nwr6mvsyopFE3ZkTygdfxx9fz1GM1qiExFXmZfHYGqGkwuFF1gLIoOsLPYHJvaoMVC53Zb3eQvS2dSiBA7DusXrHsatzVUIRFCD/55PhLoBdyweK/JSLFkfHR/iHoN4YBCr1arwm1f+Gwz+9domiWYyU3MkmS/nC1CxuXrZg5R8Ip1u559CM4+emPRPOD4dLi1f+cg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=IpxxYatxhI+Fe+Gt0TYUgkR3HfVc2omx/Nx1E3S0Rsw=;
+ b=UlMOCVxcf99ccg02eZKF5zBFUh65uP5gkmkfLJZV3tZYS/+PZoxhcbbmVbgdWODJ4EwdDqiYVEy8zI7yLlBp/hU6g3P4j3dTovGLCMjf1GJqwtxGjRiO6/VXVrtLASPKCg9I5Faka4/qLgg291RInQN5xkj9z2rJ1r0f5ttMgNZIhatqIMN4CbjHxqqk5+UhjfmxqVUnlalcU4z6Qt1z849aoeIQUsfUAUEB86D1Te6uW1dnKcLY3G4G5SPFSZ3YuHg+5PgL9qTyocgFra4QdATcgGSaMf5kKJHLsfVrQSBnM0DlEuXqP88ONeUlIOHzjx8PRmnS+b6RWXuq09Sv0g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=vetriitsystems.com; dmarc=pass action=none
+ header.from=vetriitsystems.com; dkim=pass header.d=vetriitsystems.com;
+ arc=none
+Received: from MA0P287MB0402.INDP287.PROD.OUTLOOK.COM (2603:1096:a01:c9::11)
+ by PN4P287MB4011.INDP287.PROD.OUTLOOK.COM (2603:1096:c01:27a::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9182.16; Mon, 6 Oct
+ 2025 10:53:56 +0000
+Received: from MA0P287MB0402.INDP287.PROD.OUTLOOK.COM
+ ([fe80::d14f:9585:6d99:332a]) by MA0P287MB0402.INDP287.PROD.OUTLOOK.COM
+ ([fe80::d14f:9585:6d99:332a%4]) with mapi id 15.20.9160.017; Mon, 6 Oct 2025
+ 10:53:56 +0000
+From: Selvapavithra Murugesan <Selvapavithramurugesan@vetriitsystems.com>
+To: "sanjaypython180@vtslearners.com" <sanjaypython180@vtslearners.com>,
+	"sandiyappython180@vtslearners.com" <sandiyappython180@vtslearners.com>,
+	"umappython180@vtslearners.com" <umappython180@vtslearners.com>, Ashik sam
+	<ashiksampython180@vtslearners.com>, "gayathrippython180@vtslearners.com"
+	<gayathrippython180@vtslearners.com>, "yaminipython180@vtslearners.com"
+	<yaminipython180@vtslearners.com>, "deebikapython180@vtslearners.com"
+	<deebikapython180@vtslearners.com>, "sujathapython180@vtslearners.com"
+	<sujathapython180@vtslearners.com>, "padmavathypython180@vtslearners.com"
+	<padmavathypython180@vtslearners.com>, Vadivukarasi
+	<vadivukarasipython180@vtslearners.com>, Sulthana Pairoja
+	<sulthanapython180@vtslearners.com>, "subalakshmipython180@vtslearners.com"
+	<subalakshmipython180@vtslearners.com>, "renukapython180@vtslearners.com"
+	<renukapython180@vtslearners.com>, goutham Raja
+	<gouthamrajapython180@vtslearners.com>,
+	"murugananthpythontop2@vtslearners.com"
+	<murugananthpythontop2@vtslearners.com>,
+	"karishmapriyapython180@vtslearners.com"
+	<karishmapriyapython180@vtslearners.com>, "nithyampythontop2@vtsdesigns.com"
+	<nithyampythontop2@vtsdesigns.com>, Dhivya <dhivyagpython180@vtscoders.com>,
+	"surekapython180@vtscoders.com" <surekapython180@vtscoders.com>, Arthi
+	<arthigpython180@vtscoders.com>, "mounikakpython180@vtscoders.com"
+	<mounikakpython180@vtscoders.com>
+CC: Business Team <businessteam@vetriitsystems.com>, Anu Balan
+	<anubalan@vetriitsystems.com>
+Subject: LAYOUT -  Building construction
+Thread-Topic: LAYOUT -  Building construction
+Thread-Index: AQHcNq8CAw21RbJ+XEafB/32z5a/5g==
+Date: Mon, 6 Oct 2025 10:53:56 +0000
+Message-ID:
+ <MA0P287MB04026262ECC14243E68F9E94AFE3A@MA0P287MB0402.INDP287.PROD.OUTLOOK.COM>
+Accept-Language: en-US
+Content-Language: en-US
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+msip_labels:
+authentication-results: dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=vetriitsystems.com;
+x-ms-publictraffictype: Email
+x-ms-traffictypediagnostic: MA0P287MB0402:EE_|PN4P287MB4011:EE_
+x-ms-office365-filtering-correlation-id: b3e0e5a1-573b-476d-d4ed-08de04c6a594
+x-ms-exchange-senderadcheck: 1
+x-ms-exchange-antispam-relay: 0
+x-microsoft-antispam:
+ BCL:0;ARA:13230040|366016|1800799024|7416014|376014|8096899003|921020|13003099007|38070700021;
+x-microsoft-antispam-message-info:
+ =?iso-8859-1?Q?dOPSK5dE39290UrM7k0BRR8KUfmKddDAfEvtwIKSxltxlGqrTfpqZ8JsSW?=
+ =?iso-8859-1?Q?1YrgVHYIKXidd79cEZXHKRIzyKg2b+KLOO+k5QwV9x6JSxDbpEtVp+RK6c?=
+ =?iso-8859-1?Q?A23qjzbRDfP9Y7agZNe8hWor4EUTinI8vEhhzbZDUVXdyj8Gi0UhRixlk/?=
+ =?iso-8859-1?Q?l825wsayoDFazfjAYghA1/68yFlCC5qHuHzo19zMgo5nvNx5ofOtVYgNar?=
+ =?iso-8859-1?Q?9RWQXnWM2PLX9LhBlOMBJHc0I5E9qhBGA/OS8G7drOlraySv7K+CuGgpLb?=
+ =?iso-8859-1?Q?Ce0sxgdLE94pfjgfrM5Q5YTKA4AFmZ0nHK3c/ohqzHuIUlnByOvCu8LvXo?=
+ =?iso-8859-1?Q?F7uAjqt3nzX4aLqn9VEkGb/LgHWNB13Gs2U/FijMyy252xtLVg96hXhMoz?=
+ =?iso-8859-1?Q?aCRRaKN+TfOfYXWSLFNndMOOsXm4hjh0mWsGMTvSQWIxpgRfxRZ9wwiRyX?=
+ =?iso-8859-1?Q?VWUyKbqW0toofELwKA28+OM1Yn5wxj2/ZcnBLQf04RFM+Rg2gND4zN984M?=
+ =?iso-8859-1?Q?qHld8TIPo8WCGSK+b/cMHtqldSGNJnrJ0E1+t04YFtIhmkwRGqw8uwhthZ?=
+ =?iso-8859-1?Q?L0UdeHVdTnY/TFX9Dcdx6TSqaDjNH5DZfpUfyMeJccDLzriTAMl1ONOK+i?=
+ =?iso-8859-1?Q?vtZ6UhITEWL2oLsMuhw4hushe8MI9atVdphwmF6zSWRiwt1wxmNjs+i3Qn?=
+ =?iso-8859-1?Q?OTsAz4gy0TBk7WbFyUr5P5+ET+Sld2HFUXkKLkPnZ95WUJCnY5d85vHQxU?=
+ =?iso-8859-1?Q?Q9gWGEX5VjMBw76wFS9m3bAwdl980uHl4LyWZjPzZHbs2HzJ8DzzFmkZXF?=
+ =?iso-8859-1?Q?T9gZ2mF6kUyaZhHLPOuSQkNHrFezV1pz3UdAOVWJhQyE/njqMduz3De/+S?=
+ =?iso-8859-1?Q?vhtMEmO0tI9P4WrOByvlhaDQ7hJpGSHQPWv9HtJhzCj95rIwRRnVTChWsX?=
+ =?iso-8859-1?Q?kaJhATdgp0SD31nHBxj3RxqpO/b/1kWXqA3mMRJlk2/cjtc/vzipakOL8K?=
+ =?iso-8859-1?Q?lQFGX9PkEmzMAlBPC71tafyNebrzVFPvFkfYFIyjVlP5OKRG4fG/po9bBh?=
+ =?iso-8859-1?Q?sKGGc0vyElfRWJGw1miWuJ33iivWqX2bOLlH0qstbGo+gHAfhhx8YyQTYu?=
+ =?iso-8859-1?Q?cd9kAx3nvfSrA9+swQKRb72ZIM0NFA3QBw4LBEjgKWLlCy4f/nV7Z2VtAl?=
+ =?iso-8859-1?Q?IJwEP/HPPhrWOvLRxh+qgsEdE5YiJRjz3irXmVQRDlBsLKyUwCzvaFTEax?=
+ =?iso-8859-1?Q?K53uom/hVmkKqQegfGrgETJWS9YqC4cjDt8aexeVe3ySA4bO8vJwpQ4gBv?=
+ =?iso-8859-1?Q?jsAlYpW/4pBocaBVibbJJdyfYGxw5Mc3HHWk1KCW0vQ0h4UeX5G2yEqs9K?=
+ =?iso-8859-1?Q?j4c0wImIGlsUIOTM9u+WCjffH/YJh9lgSY6DIXlZnMG68wAAUOsHAABcPP?=
+ =?iso-8859-1?Q?aRM8zqyidM0JPTYwh/z4GMZlS39tKg/zymkNAXzS3qH4iYKtbQ5r8jIkLK?=
+ =?iso-8859-1?Q?R9dtfSXvM79k+gUT6fkcmr6HNPGmhe+8MOUP+VbxohOut58Q7l8e/05MUu?=
+ =?iso-8859-1?Q?HFuEoTM=3D?=
+x-forefront-antispam-report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MA0P287MB0402.INDP287.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(366016)(1800799024)(7416014)(376014)(8096899003)(921020)(13003099007)(38070700021);DIR:OUT;SFP:1102;
+x-ms-exchange-antispam-messagedata-chunkcount: 1
+x-ms-exchange-antispam-messagedata-0:
+ =?iso-8859-1?Q?p8NX3xVe/P9o6fiD3qSQET1oy0zE9Zl725hJgQ4u01gTpiEOn5XzSb/vFA?=
+ =?iso-8859-1?Q?dNnsFFYMPg92LPugcsYj2FADGslnpaTxnudRZIgslFb3TF/vT6ZDJXQXct?=
+ =?iso-8859-1?Q?bni8z//ezotK+D7E22LO09Ul5OivHhCcoi3dSNAmxj9J//mzMi/j5YBjIN?=
+ =?iso-8859-1?Q?gV95dk/je4w0NyRvG1xvtZEI5gV37k/c5HwavhsL6Toozn2VPCRU0tIHT+?=
+ =?iso-8859-1?Q?qNdp76cHQWTbqkweixlDIJ1+8dEKJFGRCDCaOWqTysFP7n0VaIhYk/soYS?=
+ =?iso-8859-1?Q?wJMlLvc9EOvYWtRGV00VMBZfydk8UuHJKbkze/KAkncxf2TMpolMlP38Z4?=
+ =?iso-8859-1?Q?ts9pUAyx7WqoA57TXXcmgIayyoz8JupJMX4gsZBnJMpLfi1BHyTQCwDTak?=
+ =?iso-8859-1?Q?Dp0OSPKAWmUtBabXNnOYQ/kndj/QMG3Jb14ROEu8ldXXLI0HniW34XmLru?=
+ =?iso-8859-1?Q?aUd2MQ2/M46xxJaAGI5gKxsGlk4ZGCyUz4M1Cm76YGyVlkJtoAFR1ymBKz?=
+ =?iso-8859-1?Q?wUruFWABGLdBFOviTBJSOg2rVXM2p72yvMkIKlE05LU7GqvOfVK3SOg7vW?=
+ =?iso-8859-1?Q?R3WlEfj4esJI0QpuSIt1OxPCBRvGASaSPKckPgcK7PAhNVaRkOxmA1beRp?=
+ =?iso-8859-1?Q?srinuwOhntfN/Uvy5p3EPInfKjk8YuuV+oAPdNzIzlU9VMz/OROnQVEVuO?=
+ =?iso-8859-1?Q?6IuuLL5jsGrjCS076SWlHxbF0VmeUjxQWLoJGUtqii6hOKkt19AGXHWkCk?=
+ =?iso-8859-1?Q?AAvOHgvQ3gzod7CKgWJH77ZvpKxk/sbfr+ankTlavcoFleYTcD3Jj8VPTc?=
+ =?iso-8859-1?Q?lI6f6SO51gdSqfiABkSk3lAA0upHwpZF+2oArCxAz7vAaefZRVIZWAwO6h?=
+ =?iso-8859-1?Q?F3BU6bepLP9PlJFy+r+aXbISIqyYIraqVS0pzt2NLFmAhiUfKmy7d1H6JH?=
+ =?iso-8859-1?Q?036n0oBQA7QARislo0k0hizjAcqPnUstsKNzlREifhHDvbSqV/mhhjO8Hc?=
+ =?iso-8859-1?Q?aUh9XJ5uZf7wvRpWn1FmuKaPCIVLh9eMrlrLtjtqT7sBeYJe5dtMutJort?=
+ =?iso-8859-1?Q?jY/35ZgtHZ1JYLwCHxwtt0n3qWyH7a3K9XoS/KTgqC3O9zqAKJuGDjkUsE?=
+ =?iso-8859-1?Q?Ydb7IGyj8l5k0vMhfTWRZs8S32f/UiSS4tWQtqwtrlRYvMtKjcx8AYZ2QO?=
+ =?iso-8859-1?Q?XQhWk5crOaBMcdk6nRdlepUXMhVATU11kpbXv4gxS5y9a55KVfbEc5YaaJ?=
+ =?iso-8859-1?Q?qZ9PAAEVM8V6rnYSTlHi8RwPjhuoZB7e7UCfvLvKoHM+n2529dtCHcwBdP?=
+ =?iso-8859-1?Q?I9fCh7e6whkObUlvAJRWqtyNmbthNFdZ4Zp7iKBJ9hiIYJn+IiksF2Sbxs?=
+ =?iso-8859-1?Q?ykLhxqcxysSm1mcAfXfGDj8gShsJg5D4GmgHYZ75N0BM3ojKkInj7nw+Og?=
+ =?iso-8859-1?Q?lFFlhMsNnwbDpGszceESokutfmF5qAz4kJ5ScgnyZPsNsnRAqNaG+dfnaN?=
+ =?iso-8859-1?Q?xT4m/AQ96UEfevMza5dLTqPy5BZ0Jt4G/2kaMTNFCzxjaRUqH9jkrJJjn2?=
+ =?iso-8859-1?Q?jmv3QKvo8t8PUHJ4o1iYTWcPldwZL+WzYP8gale8dSSicBaGU9iyPto5n+?=
+ =?iso-8859-1?Q?2Q39NgMGJmwKbVKcQ8uNfBIGEn18qEY9t0qSlM3gPqWF0iiJIpfNJ9GyJG?=
+ =?iso-8859-1?Q?nMX8+8kylLrfLs2fggs=3D?=
+Content-Type: multipart/alternative;
+	boundary="_000_MA0P287MB04026262ECC14243E68F9E94AFE3AMA0P287MB0402INDP_"
+MIME-Version: 1.0
+X-OriginatorOrg: vetriitsystems.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-AuthSource: MA0P287MB0402.INDP287.PROD.OUTLOOK.COM
+X-MS-Exchange-CrossTenant-Network-Message-Id: b3e0e5a1-573b-476d-d4ed-08de04c6a594
+X-MS-Exchange-CrossTenant-originalarrivaltime: 06 Oct 2025 10:53:56.0991
+ (UTC)
+X-MS-Exchange-CrossTenant-fromentityheader: Hosted
+X-MS-Exchange-CrossTenant-id: e1fafc58-7341-4d97-8440-4fde5d6e86de
+X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
+X-MS-Exchange-CrossTenant-userprincipalname: I7wW9s5kS8dUfeN9f5k+J5rhqkoPNdvT/q9El4TMYTDvSd+5r+9nNYUOw6E2jQNB/OuHjAJ1I2zMl40deXauNdzW+KQEH8QMUbk8Ko/4U+T8g5MlLL5hxozbpoHxE4RSvHirvlP0K7AmgwfyS5Zd6w==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PN4P287MB4011
+X-CM-Analysis: v=2.4 cv=PMVd+uqC c=1 sm=1 tr=0 ts=68e39fcb a=B5fcEbuR4ci961uJ90YcKw==:617 a=z/mQ4Ysz8XfWz/Q5cLBRGdckG28=:19 a=lCpzRmAYbLLaTzLvsPZ7Mbvzbb8=:19 a=xqWC_Br6kY4A:10 a=x6icFKpwvdMA:10 a=3nw1No1_iT0A:10 a=i7Pix8HoAAAA:8 a=KtUtLRB1AAAA:20 a=Rb767gh1-XPqpjX8MuEA:9 a=wPNLvfGTeEIA:10 a=3M2OjGB_pEXuHJKc3M0A:9 a=EfFHLPYd1r62x1mN:21 a=frz4AuCg-hUA:10 a=_W_S_7VecoQA:10 a=mdTjlsBIxKWCPgJVp5wk:22
+X-CM-Envelope: MS4xfCYND1JDnmOucBLzX3htIOiXUr+8ykg4XYTAD693HooNlFFMX1czHzwDbRoD6FxXGZkiu/68JEImYnuZ4vgV/fZ+ijoqIRtkEt06A+KOKdm6cfTQzcjp PuynVYIOB502ubfKK55bzbPwjhK5OxWggtZfJs3OXBto3lyuJAsxj+7EmedVBnpqtPjbwCHhFO1PicV+4+9W78jrWE1fpGKTzgSibj6bYLwVcdLC/v+n5GGf Puawywu4WHa+5QGAlRoByV1IfYDhO6e4sKzhkWLdDups6TEyYIOxfBasql2qhrvkVqWNwS6gEW3MRzpCJ8i5j8nDmHyiAVYTVB9dBbWbqQaUE2hdKWn3GRyp KVK9uTJtTAAcSEPgbK7aH0WdMx/n+aOSCMOGdJJDuUJJ+HQJInDK7eU+GWQo/WicXSHH/a/bRAiXoYg1sS7woLvQqj3L/KJektL+JDuTB+dH+Od+mBhhi5EU DdoI/lIGUJJrul1o/pOrIArtNrM4Wvhivs498wNTegP456y6km1sxEGhcOTFv3DWrmFhz0QAHOZD9H7NnJBE0QNDY/1b5InxUhJb6Z1Wa4bX0rB13/2aUGFW CPTaBcqDeBmn3zXNKuzaG2GUGuMEbhoxzRSPSriB11vs+lRWrjk9GwDHEOdEauLkTL/AZQG/wR0l69bzKPXvVJ5JWDHmk+3xW35yv1ITVgFTewra5HHbnYXf DuFLX5RKrQvWm7NJcHkRBzxT9ERIz00aeLFgFHbI3yvQrUlcSlXXdug4Ds8ObWGdYl24A++0Eky2RnES+pRhb3/sRIpQP0LU5yNKJrhg9WUOYwLOFeGW1Ru/ b/6m+zUlxPLGosCWqCn2Lqy8JSxP9uWcI4fXsa/zjTX5Zj7vkRcVK53DsChZt5DtoJxT1UsdYv95ipR6Z6NU1OMw/BicqmbQRVNaJxJavKA5hA6dkW/Auwjr du10dD3uETDG6Gd
+ uEsjFmatg5jXGlTIWW1rmcf+/i5Iq8F2lH/fPW7rPtiSI8iR4/syaHNEXCPrAJgpI+qhCKkDAWcHegf2q5QQFfVwQH6rf/wbw
+
+--_000_MA0P287MB04026262ECC14243E68F9E94AFE3AMA0P287MB0402INDP_
+Content-Type: text/plain; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+Hi Trainee,
+Good Afternoon,
+
+  1.
+ Please find the Figma prototype link below for Building construction - htt=
+ps://www.figma.com/proto/GxlCU3bCV3qZ55HVMM5XMI/Posters?node-id=3D11-3892&t=
+=3DOBxKMzOHhnWZMiPH-1
+  2.
+ Images Link - https://drive.google.com/file/d/1imSuvfRiIzctoxx-dnj_RkKPNOB=
+Md1Ip/view?usp=3Dsharing
+  3.
+Color Code - steel Blue(2A4D69) (BFDCF3)
+  4.
+Font Style - Poppins
+
+Task Details:
+
+  *   Convert the above Figma layout into a fully responsive and pixel-perf=
+ect frontend implementation.
+  *   Ensure that the layout exactly matches the design across all screen s=
+izes (desktop, tablet, mobile).
+  *   Make sure all functionalities (if applicable) are working as expected=
+.
+
+Deliverables both layouts by Thursday  (09/10/2025):
+
+  1.
+Live Deployment Link
+  2.
+GitHub Repository Link (Ensure proper folder structure, comments, and commi=
+t messages)
+  3.
+Project Report
+
+Please confirm once you receive this task and begin work. Let me know if yo=
+u need any clarifications.
+All the best!
+
+
+
+
+Best Regards,
+
+Selva Pavithra M
+Project Lead
+Vetri IT Systems Private Limited
+
+
+--_000_MA0P287MB04026262ECC14243E68F9E94AFE3AMA0P287MB0402INDP_
+Content-Type: text/html; charset="iso-8859-1"
+Content-Transfer-Encoding: quoted-printable
+
+<html>
+<head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Diso-8859-=
+1">
+<style type=3D"text/css" style=3D"display:none;"> P {margin-top:0;margin-bo=
+ttom:0;} </style>
+</head>
+<body dir=3D"ltr">
+<div style=3D"text-align: left; text-indent: 0px; background-color: white; =
+margin: 0px; font-family: Calibri, Helvetica, sans-serif; font-size: 12pt; =
+color: black;" class=3D"elementToProof">
+Hi Trainee,</div>
+<div style=3D"background-color: white; margin: 0px;" class=3D"elementToProo=
+f" id=3D"x_x_x_x_x_x_x_Signature">
+<div style=3D"direction: ltr; text-align: left; text-indent: 0px; backgroun=
+d-color: white; margin: 1em 0px; font-family: Calibri, Helvetica, sans-seri=
+f; font-size: 12pt; color: black;" class=3D"elementToProof">
+Good Afternoon,</div>
+<ol style=3D"text-align: left; background-color: white;" start=3D"1">
+<li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt; =
+color: black;">
+<div style=3D"text-align: left; text-indent: 0px; margin: 0px;" role=3D"pre=
+sentation" class=3D"elementToProof">
+&nbsp;Please find the Figma prototype link below for Building construction&=
+nbsp;- <a class=3D"OWAAutoLink" id=3D"LPlnk909576" href=3D"https://www.figm=
+a.com/proto/GxlCU3bCV3qZ55HVMM5XMI/Posters?node-id=3D11-3892&amp;t=3DOBxKMz=
+OHhnWZMiPH-1">
+https://www.figma.com/proto/GxlCU3bCV3qZ55HVMM5XMI/Posters?node-id=3D11-389=
+2&amp;t=3DOBxKMzOHhnWZMiPH-1</a></div>
+</li><li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 1=
+2pt; color: black;">
+<div style=3D"text-align: left; text-indent: 0px; margin: 0px;" role=3D"pre=
+sentation" class=3D"elementToProof">
+&nbsp;<b>Images Link </b>- <a class=3D"OWAAutoLink" id=3D"OWA22ca69dd-837a-=
+35e7-49fb-39a9444a55e8" href=3D"https://drive.google.com/file/d/1imSuvfRiIz=
+ctoxx-dnj_RkKPNOBMd1Ip/view?usp=3Dsharing">
+https://drive.google.com/file/d/1imSuvfRiIzctoxx-dnj_RkKPNOBMd1Ip/view?usp=
+=3Dsharing</a></div>
+</li><li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 1=
+2pt; color: black;">
+<div style=3D"text-align: left; text-indent: 0px; margin: 0px;" role=3D"pre=
+sentation" class=3D"elementToProof">
+<b>Color Code </b>- steel Blue(2A4D69) (BFDCF3)</div>
+</li><li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 1=
+2pt; color: black;">
+<div style=3D"text-align: left; text-indent: 0px; margin: 0px;" role=3D"pre=
+sentation" class=3D"elementToProof">
+<b>Font Style </b>- Poppins</div>
+</li></ol>
+<div style=3D"direction: ltr; text-align: left; text-indent: 0px; backgroun=
+d-color: white; margin: 1em 0px; font-family: Calibri, Helvetica, sans-seri=
+f; font-size: 12pt; color: black;" class=3D"elementToProof">
+<b>Task Details:</b></div>
+<ul style=3D"text-align: left; background-color: white; flex-direction: col=
+umn; display: flex;">
+<li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt; =
+color: black; align-self: start; text-indent: 0px;">
+Convert the above Figma layout into a <b>fully responsive and pixel-perfect=
+ frontend implementation</b>.</li><li style=3D"font-family: Calibri, Helvet=
+ica, sans-serif; font-size: 12pt; color: black; align-self: start;">
+Ensure that the layout exactly matches the design across all screen sizes (=
+desktop, tablet, mobile).</li><li style=3D"font-family: Calibri, Helvetica,=
+ sans-serif; font-size: 12pt; color: black; align-self: start;">
+Make sure all functionalities (if applicable) are working as expected.</li>=
+</ul>
+<div style=3D"direction: ltr; text-align: left; text-indent: 0px; backgroun=
+d-color: white; margin: 1em 0px; font-family: Calibri, Helvetica, sans-seri=
+f; font-size: 12pt; color: black;" class=3D"elementToProof">
+<br>
+</div>
+<div style=3D"direction: ltr; text-align: left; text-indent: 0px; backgroun=
+d-color: white; margin: 1em 0px; font-family: Calibri, Helvetica, sans-seri=
+f; font-size: 12pt; color: black;" class=3D"elementToProof">
+<b>Deliverables both layouts by Thursday&nbsp; (09/10/2025):</b></div>
+<ol style=3D"text-align: left; background-color: white;" start=3D"1">
+<li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt; =
+color: black;">
+<div style=3D"text-align: left; text-indent: 0px; margin: 0px;" role=3D"pre=
+sentation" class=3D"elementToProof">
+<b>Live Deployment Link</b>&nbsp;</div>
+</li><li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 1=
+2pt; color: black; text-indent: 0px;">
+<div style=3D"text-align: left; text-indent: 0px; margin: 0px;" role=3D"pre=
+sentation" class=3D"elementToProof">
+<b>GitHub Repository Link</b>&nbsp;(Ensure proper folder structure, comment=
+s, and commit messages)</div>
+</li><li style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 1=
+2pt; color: black;">
+<div style=3D"text-align: left; text-indent: 0px; margin: 0px;" role=3D"pre=
+sentation" class=3D"elementToProof">
+<b>Project Report</b></div>
+</li></ol>
+<div style=3D"direction: ltr; text-align: left; text-indent: 0px; backgroun=
+d-color: white; margin: 1em 0px; font-family: Calibri, Helvetica, sans-seri=
+f; font-size: 12pt; color: black;" class=3D"elementToProof">
+Please confirm once you receive this task and begin work. Let me know if yo=
+u need any clarifications.</div>
+<div style=3D"direction: ltr; text-align: left; text-indent: 0px; backgroun=
+d-color: white; margin: 1em 0px; font-family: Calibri, Helvetica, sans-seri=
+f; font-size: 12pt; color: black;" class=3D"elementToProof">
+All the best!</div>
+</div>
+<div style=3D"text-align: left; text-indent: 0px; background-color: rgb(255=
+, 255, 255); margin: 0px; font-family: Calibri, Helvetica, sans-serif; font=
+-size: 12pt; color: black;" class=3D"elementToProof">
+<br>
+</div>
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: rgb(0, 0, 0);">
+<br>
+</div>
+<div class=3D"elementToProof"><br>
+</div>
+<div id=3D"Signature">
+<div style=3D"font-family: Calibri, Helvetica, sans-serif; font-size: 12pt;=
+ color: rgb(0, 0, 0);">
+<br>
+</div>
+<div style=3D"text-align: left; text-indent: 0px; background-color: rgb(255=
+, 255, 255); margin: 0px; font-family: Calibri, Helvetica, sans-serif; font=
+-size: 12pt; color: rgb(44, 54, 58);">
+<span style=3D"background-color: rgb(255, 255, 255);"><b>Best Regards,</b><=
+/span></div>
+<div style=3D"text-align: left; text-indent: 0px; background-color: rgb(255=
+, 255, 255); margin: 0px; font-family: Calibri, Helvetica, sans-serif; font=
+-size: 12pt; color: rgb(44, 54, 58);">
+<span style=3D"background-color: rgb(255, 255, 255);"><b><br>
+Selva Pavithra M<br>
+Project Lead<br>
+Vetri IT Systems Private Limited</b></span></div>
+<div style=3D"font-family: &quot;Sitka Heading&quot;, Cochin, serif; font-s=
+ize: 12pt; color: rgb(0, 0, 0);">
+<br>
+</div>
+</div>
+</body>
+</html>
+
+--_000_MA0P287MB04026262ECC14243E68F9E94AFE3AMA0P287MB0402INDP_--

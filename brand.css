@@ -1,0 +1,31 @@
+.navbar{
+    background-color: #2A4D69 !important;
+    position:sticky !important;
+    top:0 !important;
+    left:0 !important;
+    z-index:1000 !important;
+}
+.nav-item a{
+    color:white;
+}
+.nav-item a:hover{
+    color:#BFDCF3 !important;
+}
+.btn{
+    background-color: #2A4D69;
+    color:white;
+}
+.bricks img{
+    height:150px;
+    width:100%;
+    border:none;
+    box-shadow: 5px 5px 5px rgba(0,0,0,1);
+}
+.pay img{
+    height:40px;
+    width:100%;
+    border:none;
+}
+.footer{
+    background-color: #082339;
+}
